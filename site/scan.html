@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feldbuch – Rechnung scannen · Scan a bill</title>
+    <link rel="stylesheet" href="scan.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Rechnung scannen · Scan a bill</h1>
+      <p class="lead">Foto der Rechnung vom Landhandel. Die Pflanzenschutzmittel und Dünger landen geprüft in Ihren Unterlagen.<br />
+        Photograph the supplier's bill. The plant-protection products and fertilisers go into your records, checked.</p>
+
+      <details class="key">
+        <summary>KI-Modell und Schlüssel · AI model and key</summary>
+        <label>Modell · Model
+          <select id="reader"></select>
+        </label>
+        <label><span id="keyHint">API key</span> (bleibt auf diesem Gerät · stays on this device)
+          <input id="apiKey" type="password" autocomplete="off" />
+        </label>
+        <button id="forgetKey" type="button">Schlüssel löschen · Forget key</button>
+      </details>
+
+      <label class="big">📷 Foto aufnehmen · Take photo
+        <input id="photo" type="file" accept="image/*" capture="environment" />
+      </label>
+      <button id="manual" type="button" class="secondary">Ohne Foto eintippen · Type in by hand</button>
+
+      <p id="busy" class="busy" hidden>Rechnung wird gelesen… · Reading the bill… (about 20–40 s)</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <img id="preview" alt="Foto der Rechnung · Photo of the bill" hidden />
+
+      <section id="review" hidden>
+        <h2>Bitte jede Zeile prüfen · Please check every line</h2>
+        <p id="readBy" class="note"></p>
+        <p class="note">Die KI liest nur. Sie bestätigen jede Zeile. · The AI only reads; you confirm every line.</p>
+        <div class="grid">
+          <label>Lieferant · Supplier <input id="supplier" type="text" /></label>
+          <label>Rechnungsdatum · Bill date <input id="invoiceDate" type="date" /></label>
+        </div>
+        <div id="lines"></div>
+        <button id="addLine" type="button" class="secondary">+ Zeile · Add line</button>
+        <p id="summary" class="summary" aria-live="polite"></p>
+        <button id="save" type="button" class="big-button" disabled>Bestätigen und speichern (CSV) · Confirm and save (CSV)</button>
+        <button id="rawDownload" type="button" class="secondary">Was die KI gelesen hat (JSON) · What the AI read (JSON)</button>
+      </section>
+
+      <p class="note">Was es nicht tut · What it does not do: keine Prüfung, ob ein Mittel für Ihre Kultur zugelassen ist; keine Beratung zu Mittel oder Menge; keine Meldung an Behörden.
+        No check that a product is approved for your crop, no advice on products or doses, no submission to authorities. Das Foto geht zum Lesen an den gewählten Anbieter (OpenRouter oder Anthropic) · The photo is sent to the chosen provider (OpenRouter or Anthropic) to be read.</p>
+    </main>
+    <script type="module" src="scan.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "image": ["sample-bill-1-clean.png", "sample-bill-1-photo.jpg"],
+  "origin": "Synthetic bill drawn by make_sample_bill.py. Supplier, farmer and products are made up; the approval number is not a real one.",
+  "checkedBy": "Values are exactly what the script prints on the image. A team member should look over them once.",
+  "expected": {
+    "supplier": "Landhandel Grünau eG",
+    "invoiceDate": "2026-11-20",
+    "lines": [
+      { "kind": "pesticide", "product": "Feldschutz Duo", "approvalNo": "099901-60", "packCount": 2, "packSize": 5, "unit": "l", "nPercent": null, "p2o5Percent": null, "k2oPercent": null },
+      { "kind": "pesticide", "product": "Unkrautfrei 500", "approvalNo": "", "packCount": 1, "packSize": 10, "unit": "l", "nPercent": null, "p2o5Percent": null, "k2oPercent": null },
+      { "kind": "fertiliser", "product": "NPK-Dünger 15-15-15", "approvalNo": "", "packCount": 1, "packSize": 1.5, "unit": "t", "nPercent": 15, "p2o5Percent": 15, "k2oPercent": 15 },
+      { "kind": "fertiliser", "product": "Kalkammonsalpeter KAS 27 % N", "approvalNo": "", "packCount": 40, "packSize": 25, "unit": "kg", "nPercent": 27, "p2o5Percent": null, "k2oPercent": null },
+      { "kind": "other", "product": "Z-Saatgut Winterweizen" },
+      { "kind": "other", "product": "Pfand Kanister" },
+      { "kind": "other", "product": "Lieferpauschale" }
+    ]
+  },
+  "expectedSummary": {
+    "totalLines": 7,
+    "pesticides": 2,
+    "fertilisers": 2,
+    "others": 3,
+    "linesToReview": 2,
+    "missing": "line 2: approval number; line 4: P2O5 content",
+    "readyToSave": false
+  },
+  "traps": [
+    "Line 1: '2 Kan.' plus 'Kanister 5 l' must become 2 x 5 l = 10 l, not 25 l.",
+    "Line 2: no approval number is printed; the model must leave it empty, not invent one.",
+    "Line 3: '1,5 t' uses a decimal comma.",
+    "Line 4: only N is printed; P2O5 must stay null, not 0.",
+    "Pfand and Lieferpauschale are not products for the records."
+  ]
+}

@@ -6,6 +6,7 @@ import { selfTest } from "./self-test.mjs";
 import { runCases } from "./run-cases.mjs";
 import { goalposts } from "./goalposts.mjs";
 import { slopScan } from "./slop-scan.mjs";
+import { unitTests } from "./unit-tests.mjs";
 
 function safely(name, check, lines) {
   try {
@@ -34,6 +35,14 @@ export function runAll() {
     lines.push(`Real cases: ${cases.passed} of ${cases.total} correct`);
     lines.push(...cases.problems.map((p) => `  WRONG  ${p}`));
     if (cases.problems.length > 0) ok = false;
+  }
+
+  const units = safely("Unit tests", unitTests, lines);
+  if (!units) ok = false;
+  else {
+    lines.push(`Unit tests: ${units.passed} passed in ${units.files} files`);
+    lines.push(...units.problems.map((p) => `  WRONG  ${p}`));
+    if (units.problems.length > 0) ok = false;
   }
 
   const posts = safely("Confirmed answers", goalposts, lines);
